@@ -21,8 +21,6 @@ class ImageProcess:
 
         print("Processamento concluído.")
 
-        edges.show()
-
         return edges
             
 
@@ -40,8 +38,6 @@ class ImageProcess:
         hsv_mod = Image.merge("HSV", (h, s_enchanced, v))
         
         rgb_mod = hsv_mod.convert("RGB")
-
-        rgb_mod.show()
 
         return {
             "hsv": hsv,
@@ -64,7 +60,6 @@ class ImageProcess:
         plt.xlabel("Níveis de cinza")
         plt.ylabel("Quantidade de pixels")
         plt.xlim([0, 255])
-        plt.show()
 
         # Interpretação básica da iluminação
         if sum(hist[:86]) > sum(hist[170:256]):
@@ -85,9 +80,8 @@ class ImageProcess:
         # Aplicar threshold (binarização)
         binary = gray.point(lambda p: 255 if p > threshold else 0)
 
-        # Mostrar resultado
-        binary.show(title="Imagem Binarizada")
 
         print(f"Binarização aplicada com threshold = {threshold}")
 
         return binary
+    
