@@ -24,25 +24,22 @@ class FinalProcess:
     def execute(self):
         # Etapa 2
         edges = self.image_processor.process_image()
-
+        edges.show()
         # Etapa 3
         color_data = self.image_processor.analyze_colors()
-
+        color_data["hsv"].show()
         # Etapa 4
         hist = self.image_processor.histogram()
-        intensity = self._interpret_intensity(hist)
-
+        hist.show()
         # Etapa 5
         binary = self.image_processor.binarization()
-
+        binary.show()
         # Etapa 6
         ia_data = self.ia_processor.detect()
-
         # Etapa 7
         final_data = {
             "final_image": ia_data["annotated"],
             "detected_objects": ia_data["count"],
-            "intensity": intensity,
             "image_type": self._get_image_type(),
             "edges": edges,
             "hsv": color_data["hsv"],
@@ -53,7 +50,6 @@ class FinalProcess:
 
         print("\n===== RESULTADO FINAL =====")
         print(f"Objetos detectados: {final_data['detected_objects']}")
-        print(f"Intensidade: {final_data['intensity']}")
         print(f"Tipo de imagem: {final_data['image_type']}")
 
         return final_data

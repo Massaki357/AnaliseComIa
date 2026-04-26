@@ -52,7 +52,6 @@ class ImageProcess:
 
         # Gerar histograma
         hist = gray.histogram()
-
         # Exibir histograma
         plt.figure(figsize=(8, 4))
         plt.plot(hist)
@@ -68,8 +67,7 @@ class ImageProcess:
             print("A imagem está mais clara.")
         else:
             print("A imagem possui iluminação equilibrada.")
-
-        return hist
+        return plt
 
     def binarization(self, threshold=128):
         image = self.load_image()

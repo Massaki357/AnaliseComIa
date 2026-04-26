@@ -1,3 +1,4 @@
-from src.process.imageProcess import ImageProcess
+from src.process.FinalProcess import FinalProcess
 
-ImageProcess("C:/Users/massa/Documents/.Programacao/TRABALHO/src/images/TESTE.webp").binarization()
+processor = FinalProcess("C:/Users/massa/Documents/.Programacao/TRABALHO/src/images/TESTE.webp")
+resultado = processor.execute()

@@ -8,6 +8,8 @@ resultado = processor.execute()
 
 img = resultado["final_image"]
 
+grafico = resultado["histogram"]
+
 # Converter BGR → RGB
 img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
